@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>User Registration Form</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <form id="registrationForm" class="form-card" onsubmit="return validateForm()">
+      <h1 class="form-title">🌟 User Registration Form</h1>
+      <p class="subtitle">Enter your details to create an account</p>
+
+      <label for="profilePic">Upload Profile Picture</label>
+      <input type="file" id="profilePic" accept="image/*" onchange="previewImage()" />
+      <img id="preview" src="#" alt="Image Preview" style="display: none;" />
+
+      <label for="fullname">Full Name</label>
+      <input type="text" id="fullname" placeholder="Enter your name" required />
+
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="you@example.com" required />
+
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" placeholder="1234567890" pattern="[0-9]{10}" required />
+
+      <label for="dob">Date of Birth</label>
+      <input type="date" id="dob" required />
+
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="Enter password" oninput="checkPasswordStrength()" required />
+      <progress id="strengthBar" value="0" max="100"></progress>
+
+      <label for="bio">Short Bio</label>
+      <textarea id="bio" rows="3" placeholder="Tell us about yourself..."></textarea>
+
+      <label for="color">Pick a Theme Color</label>
+      <input type="color" id="color" value="#f76b8a" />
+
+      <label><input type="checkbox" id="agree" required /> I agree to the <a href="#">Terms & Conditions</a></label>
+
+      <div class="error" id="errorMsg"></div>
+
+      <div class="button-group">
+        <button type="submit">Register 🚀</button>
+        <button type="reset">Reset 🔄</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
